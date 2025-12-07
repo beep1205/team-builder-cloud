@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block content %}
+
+<h2 class="mb-4 text-center">Generated Teams</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card team-card p-4">
+      <h4>Team A</h4>
+      <p><strong>Captain:</strong> {{ teamA.captain.name }}</p>
+      <p><strong>Total Skill:</strong> {{ teamA.total_skill }}</p>
+      <ul class="list-group list-group-flush">
+        {% for p in teamA.players %}
+        <li class="list-group-item">
+          {{ p.name }} – {{ p.position }} ({{ p.skill }})
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card team-card p-4">
+      <h4>Team B</h4>
+      <p><strong>Captain:</strong> {{ teamB.captain.name }}</p>
+      <p><strong>Total Skill:</strong> {{ teamB.total_skill }}</p>
+      <ul class="list-group list-group-flush">
+        {% for p in teamB.players %}
+        <li class="list-group-item">
+          {{ p.name }} – {{ p.position }} ({{ p.skill }})
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="text-center mt-4">
+  <a href="{{ url_for('attendance') }}" class="btn btn-secondary">Back</a>
+</div>
+
+{% endblock %}

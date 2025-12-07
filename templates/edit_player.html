@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Player</h2>
+
+<form method="POST" action="{{ url_for('update_player', player_id=player.id) }}">
+    <label>Name:
+        <input type="text" name="name" value="{{ player.name }}" required>
+    </label>
+    <br><br>
+
+    <label>Position:
+        <select name="position">
+            <option value="GK" {% if player.position == 'GK' %}selected{% endif %}>GK</option>
+            <option value="DEF" {% if player.position == 'DEF' %}selected{% endif %}>DEF</option>
+            <option value="MID" {% if player.position == 'MID' %}selected{% endif %}>MID</option>
+            <option value="FWD" {% if player.position == 'FWD' %}selected{% endif %}>FWD</option>
+        </select>
+    </label>
+    <br><br>
+
+    <label>Skill:
+        <input type="number" name="skill" min="1" max="100" value="{{ player.skill }}" required>
+    </label>
+    <br><br>
+
+    <button type="submit" class="btn">Save Changes</button>
+    <a href="{{ url_for('players') }}">Cancel</a>
+</form>
+{% endblock %}

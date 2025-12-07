@@ -1,0 +1,82 @@
+{% extends "base.html" %} {% block content %}
+
+<h2 class="mb-3">Players Management</h2>
+
+<div class="card p-4 mb-4">
+  <h4>Add New Player</h4>
+  <form method="POST" class="row g-3">
+    <div class="col-md-4">
+      <input
+        class="form-control"
+        name="name"
+        placeholder="Player Name"
+        required
+      />
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-select" name="position">
+        <option>GK</option>
+        <option>DEF</option>
+        <option>MID</option>
+        <option>FWD</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <input
+        type="number"
+        class="form-control"
+        name="skill"
+        min="1"
+        max="100"
+        placeholder="Skill"
+        required
+      />
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100">Add</button>
+    </div>
+  </form>
+</div>
+
+<div class="card p-4">
+  <h4>Registered Players</h4>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Skill</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in players %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.position }}</td>
+        <td>{{ p.skill }}</td>
+        <td>
+          <a
+            class="btn btn-sm btn-warning"
+            href="{{ url_for('edit_player', player_id=p.id) }}"
+            >Edit</a
+          >
+          <form
+            method="POST"
+            style="display: inline"
+            action="{{ url_for('delete_player', player_id=p.id) }}"
+          >
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block content %}
+<h1>Football Team Builder</h1>
+<p>
+  Manage players, record attendance, and generate two balanced football teams
+  with captains.
+</p>
+
+<ul>
+  <li><a href="{{ url_for('players') }}">Manage Players</a></li>
+  <li>
+    <a href="{{ url_for('attendance') }}">Mark Attendance & Generate Teams</a>
+  </li>
+</ul>
+{% endblock %}
