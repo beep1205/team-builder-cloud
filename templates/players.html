@@ -5,7 +5,7 @@
 <div class="card p-4 mb-4">
   <h4>Add New Player</h4>
   <form method="POST" class="row g-3">
-    <div class="col-md-4">
+    <div class="col-md-3">
       <input
         class="form-control"
         name="name"
@@ -14,16 +14,16 @@
       />
     </div>
 
-    <div class="col-md-3">
-      <select class="form-select" name="position">
-        <option>GK</option>
-        <option>DEF</option>
-        <option>MID</option>
-        <option>FWD</option>
+    <div class="col-md-2">
+      <select class="form-select" name="position" required>
+        <option value="GK">GK</option>
+        <option value="DEF">DEF</option>
+        <option value="MID">MID</option>
+        <option value="FWD">FWD</option>
       </select>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-md-2">
       <input
         type="number"
         class="form-control"
@@ -36,7 +36,20 @@
     </div>
 
     <div class="col-md-2">
-      <button class="btn btn-primary w-100">Add</button>
+      <input
+        type="number"
+        class="form-control"
+        name="leadership"
+        min="1"
+        max="10"
+        value="5"
+        placeholder="Leadership"
+        required
+      />
+    </div>
+
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100">Add Player</button>
     </div>
   </form>
 </div>
@@ -50,6 +63,7 @@
         <th>Name</th>
         <th>Position</th>
         <th>Skill</th>
+        <th>Leadership</th>
         <th>Actions</th>
       </tr>
     </thead>
@@ -59,12 +73,15 @@
         <td>{{ p.name }}</td>
         <td>{{ p.position }}</td>
         <td>{{ p.skill }}</td>
+        <td>{{ p.leadership }}</td>
         <td>
           <a
             class="btn btn-sm btn-warning"
             href="{{ url_for('edit_player', player_id=p.id) }}"
-            >Edit</a
           >
+            Edit
+          </a>
+
           <form
             method="POST"
             style="display: inline"
